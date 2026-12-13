@@ -1,0 +1,22 @@
+# NetBeans and Java generated files
+/build/
+/dist/
+/out/
+/nbproject/private/
+*.class
+
+# macOS and IDE local settings
+.DS_Store
+.idea/
+.vscode/
+
+# Private application records and secrets
+ParkSmart-data/
+parking-data.properties
+parking-*.tmp
+.env
+.env.*
+
+# Keep private university submission documents out of the public repository
+*Lab_Final*.pdf
+*Submission*.pdf

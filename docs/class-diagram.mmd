@@ -1,0 +1,81 @@
+classDiagram
+    direction TB
+    class Main {
+        +main(String[] args) void
+    }
+    class MainFrame {
+        -ParkingManager manager
+        -CardLayout cardLayout
+        -JPanel mainPanel
+        +MainFrame()
+    }
+    class DashboardPanel {
+        -ParkingManager manager
+        -JPanel[] slotCards
+        +DashboardPanel(ParkingManager manager)
+        +refreshDashboard() void
+    }
+    class VehiclePanel {
+        -ParkingManager manager
+        -JTable table
+        +VehiclePanel(ParkingManager manager)
+        +refreshTable() void
+        -registerVehicle() void
+        -updateVehicle() void
+        -checkoutVehicle() void
+        -deleteVehicle() void
+        -showReceipt(String receipt) void
+    }
+    class ParkingManager {
+        -ArrayList~Vehicle~ vehicles
+        -int capacity
+        -int totalRevenue
+        -Path dataFile
+        +ParkingManager()
+        +addVehicle(String owner, String number, String type) Vehicle
+        +findVehicle(String number) Vehicle
+        +updateVehicle(String oldNumber, String owner, String newNumber) void
+        +removeVehicle(String number) void
+        +checkoutVehicle(String number) String
+        +calculateHours(Vehicle vehicle) int
+        +findAvailableSlot() int
+        +isSlotOccupied(int slot) boolean
+        -saveData(ArrayList~Vehicle~ records, int revenue) void
+        -loadData() void
+    }
+    class Vehicle {
+        <<abstract>>
+        -String ownerName
+        -String vehicleNumber
+        -int parkingSlot
+        -LocalDateTime entryTime
+        +Vehicle(String owner, String number, int slot)
+        +getOwnerName() String
+        +setOwnerName(String owner) void
+        +getVehicleNumber() String
+        +setVehicleNumber(String number) void
+        +getParkingSlot() int
+        +getEntryTime() LocalDateTime
+        ~restoreEntryTime(LocalDateTime time) void
+        +getVehicleType()* String
+        +calculateFee(int hours)* int
+    }
+    class Car {
+        +Car(String owner, String number, int slot)
+        +getVehicleType() String
+        +calculateFee(int hours) int
+    }
+    class Motorcycle {
+        +Motorcycle(String owner, String number, int slot)
+        +getVehicleType() String
+        +calculateFee(int hours) int
+    }
+    Main ..> MainFrame : launches
+    MainFrame *-- DashboardPanel : contains
+    MainFrame *-- VehiclePanel : contains
+    MainFrame *-- ParkingManager : owns
+    DashboardPanel --> ParkingManager : uses
+    VehiclePanel --> ParkingManager : uses
+    ParkingManager o-- "0..20" Vehicle : active records
+    Vehicle <|-- Car
+    Vehicle <|-- Motorcycle
